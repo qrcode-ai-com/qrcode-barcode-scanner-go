@@ -69,21 +69,21 @@ report.
 ## Install
 
 ```sh
-go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.12.3
+go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.13.0
 ```
 
 ```go
 import qrscan "github.com/qrcode-ai-com/qrcode-barcode-scanner-go"
 ```
 
-The package follows the engine it drives: version 0.12.x of the package works with `qrscan`
-0.12.x. The first version is 0.11.0.
+The package follows the engine it drives: version 0.13.x of the package works with `qrscan`
+0.13.x. The first version is 0.11.0.
 
 ## What you need
 
 - Go 1.24 or later. `CGO_ENABLED=0` works: there is no C code.
-- The `qrscan` command, version 0.12.x, installed separately. The
-  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/4e48e3fefa3a5d2e2b706f24b39cddc58ce4518f/distribution/README.md) lists the routes: Homebrew, Scoop, the
+- The `qrscan` command, version 0.13.x, installed separately. The
+  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/14404b77fc9d2b61e585926cba76c95a6bddc182/distribution/README.md) lists the routes: Homebrew, Scoop, the
   Debian and RPM packages, the AUR, `cargo install`, the release archives and the container
   image. This package never downloads it.
 
@@ -125,6 +125,9 @@ for _, detection := range report.Detections {
 `qrscan.ProfileBudget` keeps the profile's own budget, and a busy machine can then cut the scan
 short. `qrscan.Unbounded` sets none: the result then does not depend on how busy the machine is.
 Cancelling the context stops the command.
+
+`Scan` does not take the GS1 retail transmit mode. The `qrscan` command does, as
+`--retail mode1` or `--retail mode2`: run it directly when you need the report's `retail` key.
 
 ## Read the report
 
@@ -190,7 +193,7 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 | Error | When |
 | --- | --- |
 | `qrscan.ErrBinaryNotFound` (with `errors.Is`) | `qrscan` could not be started: not installed, not on `PATH`, not executable. It is not remembered: install the command and the same `Scanner` works. |
-| `*qrscan.UnsupportedVersionError` | The installed `qrscan` is not 0.12.x. The check runs before the first scan. |
+| `*qrscan.UnsupportedVersionError` | The installed `qrscan` is not 0.13.x. The check runs before the first scan. |
 | `*qrscan.ScanError` | The engine refused the file or the options. `EngineCode` holds its code when it gives one, such as `QRS-001` for a file that is not an image. |
 | the context's error | The context was cancelled or its deadline passed; the command was stopped. |
 
@@ -253,7 +256,7 @@ each one starts `qrscan` and hands you its report.
 
 A Go module is fetched from the root of a repository at a tag, so the package is served from a
 small repository of its own, `qrcode-ai-com/qrcode-barcode-scanner-go`. Nothing there is edited
-by hand: [`scripts/stage-go-package.py`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/4e48e3fefa3a5d2e2b706f24b39cddc58ce4518f/scripts/stage-go-package.py) writes its whole tree
+by hand: [`scripts/stage-go-package.py`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/14404b77fc9d2b61e585926cba76c95a6bddc182/scripts/stage-go-package.py) writes its whole tree
 from one commit of the engine repository, with the workflow of [`mirror/`](.github/workflows/), the two test
 images, the licence and a `SOURCE.json` that names the commit and the sha256 of every file. The
 same program checks that a tree is exactly that. Change the package here, then stage it again.
