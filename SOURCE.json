@@ -2,13 +2,13 @@
   "schema": "qrscan-go-stage/1",
   "engine": {
     "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
-    "revision": "d835ee1999b4aa9395fb40041c5c0133eb40403d"
+    "revision": "86d77fb088d5658ec316c7c0e06f5ad9815f3954"
   },
   "files": {
-    ".github/workflows/tests.yml": "3558746b5ce71a62a2a74454ceb19f30d3e9a836da802320bf3d7c82d01591fa",
+    ".github/workflows/tests.yml": "187d0cf612a202c6888f98f92780a45874396653b10b867ea16401da307cc1c5",
     "LICENSE": "f4d433b564117e27b6aaf8f2902f2200368f57bb2d8286129c2f1774c000295a",
-    "README.md": "de30a82be106f390823fe5b19289e965c23f0cb6824f1e4787874924c7cc330f",
-    "example_test.go": "18c1661fe9d09825d91edb6e23c014d20a836bda0f807f7edc8e215816faed7d",
+    "README.md": "ddd9fa9d60a5486d8fec62b8f06bd6222396aff22b3c4bd99f0297b4c2d1cae6",
+    "example_test.go": "64da4b7517671eba96847c65e1bf3808378698cd2db679e00487c26b82641e1e",
     "go.mod": "1defbd4b600e5bee89c3722ab6800c1d05f0f29be6e1e5da57e2ed3a3ad4f6d1",
     "qrscan.go": "a5b9ea13f5046fcc7b1d89e71f6fade800358ad5506b47950c71746f88b2ffd6",
     "qrscan_test.go": "763ce5f31bdc3c7b22766050dafabb52d9497833ffc181319296df7424dc100f",
