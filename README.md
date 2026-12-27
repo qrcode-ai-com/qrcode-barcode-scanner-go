@@ -30,7 +30,7 @@ package.
 
 - Go 1.24 or later. `CGO_ENABLED=0` works: there is no C code.
 - The `qrscan` command, version 0.13.0 or later, installed separately. The
-  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/86d77fb088d5658ec316c7c0e06f5ad9815f3954/distribution/README.md) lists the routes: Homebrew, Scoop, the
+  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/12469ca8da1935623631f0841ce4ad2788589b1b/distribution/README.md) lists the routes: Homebrew, Scoop, the
   Debian and RPM packages, the AUR, `cargo install`, the release archives and the container
   image. This package never downloads it.
 
@@ -104,6 +104,10 @@ prints nothing. Keep the text as a string: a product number can start with a zer
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
+This film installs `qrscan` on Linux with Snap and reads a photo with five codes, in 32 seconds: [watch it on YouTube](https://www.youtube.com/watch?v=xjEwnzV0dQE), with captions in 40 languages.
+
+[![Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/qrscan.jpg?v=e34ad55f0ae9)](https://www.youtube.com/watch?v=xjEwnzV0dQE)
+
 **The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
@@ -144,8 +148,8 @@ How do I read QR codes and barcodes from a Go program, and why does the package 
   </a>
 </p>
 
-One call reads every code of a picture, whatever their formats. Download the picture under the name the program reads, and
-run it again:
+One call reads the QR codes and barcodes of a picture, whatever their formats. Download the picture under the name
+the program reads, and run it again:
 
 ```sh
 curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
@@ -374,7 +378,13 @@ the oldest engine the package accepts.
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-dark.png?v=1e987f0ab278"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-light.png?v=2262d66bee6b" alt="" width="24" height="24" align="absmiddle"></picture> Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
 
 The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages start the
-installed `qrscan` command and hand you its report.
+installed `qrscan` command and hand you its report. Packages also exist for
+[.NET](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner),
+[Ruby](https://rubygems.org/gems/qrcode-barcode-scanner),
+[Flutter](https://pub.dev/packages/qr_barcode_scanner),
+[Swift](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
+[Android](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) and
+[Deno](https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner).
 
 <sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
 
@@ -383,7 +393,7 @@ installed `qrscan` command and hand you its report.
 The package is written in the
 [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/go) and copied to
 [its own repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-go), where Go reads it.
-[One script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/86d77fb088d5658ec316c7c0e06f5ad9815f3954/scripts/stage-go-package.py) writes every file there, the
+[One script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/12469ca8da1935623631f0841ce4ad2788589b1b/scripts/stage-go-package.py) writes every file there, the
 [test workflow](.github/workflows/) included, so send changes and
 [bug reports](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) to the engine repository.
 
@@ -392,14 +402,21 @@ the license of its own version.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
+## Links
+
+- [QR code scanner for Go, step by step](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/go)
+- [Barcode scanner for Go, step by step](https://qrcode-ai.com/en-US/barcode-scanner/sdk/go)
+- [Install the qrscan command](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/install)
+- [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
+
 <!-- qrscan-source-license:v1 -->
 
 ## Source license
 
-Project-authored scanner code and documentation in this checkout are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute this source in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
+The code and documentation written for this project are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute them in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
 
 Retained third-party code, dependencies, artwork and test data keep their own licenses and notices. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains these component boundaries; the project license does not assign a license to an unrelated platform or service.
 
-Published archives retain the license shipped with their version. A pinned engine, adapter or bundle may therefore have different terms from this working source. Read its packaged license and the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) before reuse. The source change does not replace an archive or publish a new version.
+Published archives retain the license shipped with their version, and the engine a package installs or contains can have other terms than the package itself. Read the license files of the version you install; the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) covers the older ones.
 
 <!-- /qrscan-source-license:v1 -->
